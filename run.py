@@ -1,14 +1,14 @@
 import sys
 from pathlib import Path
 
-import fetcher
+import fetch
 import fixer
 import investigator
 import triage
 from guardrails import Guard
 
 STAGES = [
-    (fetcher, "data.json"),
+    (fetch, "data.json"),
     (triage, "triage.json"),
     (investigator, "investigation.json"),
     (fixer, "fix.json"),
@@ -33,7 +33,7 @@ def main():
     for module, output in STAGES:
         name = module.__name__
         print(f"\n=== {name} ===")
-        sys.argv = [f"{name}.py"] + ([url] if module is fetcher else [])
+        sys.argv = [f"{name}.py"] + ([url] if module is fetch else [])
         try:
             module.main()
         except (Exception, SystemExit) as e:
