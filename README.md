@@ -36,15 +36,6 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Create `.env` (never commit it):
-
-```
-GEMINI_API_KEY=...
-GEMINI_MODEL=gemini-3.8-flash
-GITHUB_TOKEN=read_only_token
-GITHUB_WRITE_TOKEN=token_with_contents_and_pull_requests_write
-```
-
 ## Usage
 
 ```powershell
